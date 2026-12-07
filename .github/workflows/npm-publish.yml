@@ -25,3 +25,6 @@ jobs:
       - run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{secrets.NODE_AUTH_TOKEN}}
+          # The committed .npmrc reads ${NPM_TOKEN} and, as project config,
+          # overrides the .npmrc setup-node writes from NODE_AUTH_TOKEN.
+          NPM_TOKEN: ${{secrets.NODE_AUTH_TOKEN}}
