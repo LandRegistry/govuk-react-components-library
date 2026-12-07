@@ -94,10 +94,89 @@ export const WithLabelAsPageHeading: Story = {
   },
 };
 
-export const WithWordCount: Story = {
-  name: "with word count",
+export const WithMaxwords: Story = {
+  name: "with maxwords",
   args: {
-    ...examplesFromFixtures.find((f) => f.name === "with word count")?.options,
+    ...examplesFromFixtures.find((f) => f.name === "with maxwords")?.options,
+  },
+};
+
+export const WithCountTypeLength: Story = {
+  name: "with count type 'length'",
+  args: {
+    ...examplesFromFixtures.find((f) => f.name === "with count type 'length'")
+      ?.options,
+  },
+};
+
+export const WithCountTypeCharacters: Story = {
+  name: "with count type 'characters'",
+  args: {
+    ...examplesFromFixtures.find(
+      (f) => f.name === "with count type 'characters'",
+    )?.options,
+  },
+};
+
+export const WithCountTypeCharactersAndValue: Story = {
+  name: "with count type 'characters' and value",
+  args: {
+    ...examplesFromFixtures.find(
+      (f) => f.name === "with count type 'characters' and value",
+    )?.options,
+  },
+};
+
+export const WithCountTypeCharactersAndErrorMessage: Story = {
+  name: "with count type 'characters' and error message",
+  args: {
+    ...examplesFromFixtures.find(
+      (f) => f.name === "with count type 'characters' and error message",
+    )?.options,
+  },
+};
+
+export const WithCountTypeCharactersAndThreshold: Story = {
+  name: "with count type 'characters' and threshold",
+  args: {
+    ...examplesFromFixtures.find(
+      (f) => f.name === "with count type 'characters' and threshold",
+    )?.options,
+  },
+};
+
+export const WithCountTypeWords: Story = {
+  name: "with count type 'words'",
+  args: {
+    ...examplesFromFixtures.find((f) => f.name === "with count type 'words'")
+      ?.options,
+  },
+};
+
+export const WithCountTypeWordsAndValue: Story = {
+  name: "with count type 'words' and value",
+  args: {
+    ...examplesFromFixtures.find(
+      (f) => f.name === "with count type 'words' and value",
+    )?.options,
+  },
+};
+
+export const WithCountTypeWordsAndErrorMessage: Story = {
+  name: "with count type 'words' and error message",
+  args: {
+    ...examplesFromFixtures.find(
+      (f) => f.name === "with count type 'words' and error message",
+    )?.options,
+  },
+};
+
+export const WithCountTypeWordsAndThreshold: Story = {
+  name: "with count type 'words' and threshold",
+  args: {
+    ...examplesFromFixtures.find(
+      (f) => f.name === "with count type 'words' and threshold",
+    )?.options,
   },
 };
 
