@@ -24,6 +24,13 @@ const preview: Preview = {
             id: "image-alt",
             enabled: false,
           },
+          {
+            // govuk-frontend's Radios JS sets `aria-expanded` on conditional-reveal
+            // radio inputs (`aria-controls`), which axe disallows on role=radio.
+            // This is the upstream GOV.UK pattern, so exempt only those inputs.
+            id: "aria-allowed-attr",
+            selector: "*:not(.govuk-radios__input[aria-controls])",
+          },
         ],
       },
       // Axe's options parameter
