@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import { ProblemWithServiceProps } from "./ProblemWithService.types";
 import { Main } from "../Main";
 import { LinkWithRef } from "../LinkWithRef";
+import { reloadPage } from "../../utils/Navigation";
 
 const ProblemWithService: React.FC<ProblemWithServiceProps> = ({
   message = "",
@@ -16,7 +17,7 @@ const ProblemWithService: React.FC<ProblemWithServiceProps> = ({
   const determineApplicationName = state?.applicationName || applicationName;
 
   const refreshPage = (): void => {
-    if (window.location.pathname === "/") window.location.reload();
+    if (window.location.pathname === "/") reloadPage();
   };
 
   const hasMessage = (): boolean => Boolean(determineMessage?.trim());

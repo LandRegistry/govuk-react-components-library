@@ -12,11 +12,11 @@ import {
   jest,
 } from "@jest/globals";
 import ProblemWithService from "./ProblemWithService";
+import * as Navigation from "../../utils/Navigation";
 
 let message: string | undefined;
 let historyMessage: string | undefined;
 let historyLocation: unknown | undefined;
-let windowLocation: Location | undefined;
 let applicationName: string | undefined;
 
 const DashboardPage: React.FC = () => {
@@ -112,13 +112,11 @@ describe("The Problem with service page", () => {
   });
 
   test("can render home page when the link is clicked", async () => {
-    windowLocation = window.location;
-    const mockReload = jest.fn();
-    delete window.location;
-    window.location = {
-      pathname: "/",
-      reload: mockReload,
-    } as Location;
+    // jsdom can't replace window.location, but pushState changes its pathname
+    window.history.pushState({}, "", "/");
+    const mockReload = jest
+      .spyOn(Navigation, "reloadPage")
+      .mockImplementation(() => {});
     message = "This is a test Problem with service message the second";
     renderWithRouterMatch();
     expect(
@@ -135,17 +133,16 @@ describe("The Problem with service page", () => {
       }),
     );
     expect(await screen.findByText("Use this service to:")).toBeInTheDocument();
-    window.location = windowLocation;
+    expect(mockReload).toHaveBeenCalledTimes(1);
+    mockReload.mockRestore();
+    window.history.pushState({}, "", "/");
   });
 
   test("stops reload if route is not base path", async () => {
-    windowLocation = window.location;
-    const mockReload = jest.fn();
-    delete window.location;
-    window.location = {
-      pathname: "/test-url",
-      reload: mockReload,
-    } as Location;
+    window.history.pushState({}, "", "/test-url");
+    const mockReload = jest
+      .spyOn(Navigation, "reloadPage")
+      .mockImplementation(() => {});
     message = "This is a test Problem with service message the second";
     renderWithRouterMatch();
     expect(
@@ -163,7 +160,8 @@ describe("The Problem with service page", () => {
     );
     expect(await screen.findByText("Use this service to:")).toBeInTheDocument();
     expect(mockReload).not.toHaveBeenCalled();
-    window.location = windowLocation;
+    mockReload.mockRestore();
+    window.history.pushState({}, "", "/");
   });
 });
 
